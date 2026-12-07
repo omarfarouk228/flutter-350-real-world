@@ -15,7 +15,11 @@ class PaymentScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     // Le moyen de paiement de l'opérateur détecté en tête de liste
     final options = ['Mixx by Yas', 'Flooz', 'Carte bancaire']
-      ..sort((a, b) => (b == carrier.mobileMoney ? 1 : 0) - (a == carrier.mobileMoney ? 1 : 0));
+      ..sort(
+        (a, b) =>
+            (b == carrier.mobileMoney ? 1 : 0) -
+            (a == carrier.mobileMoney ? 1 : 0),
+      );
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Paiement')),
@@ -34,11 +38,19 @@ class PaymentScreen extends StatelessWidget {
           const SizedBox(height: 8),
           for (final option in options)
             Card(
-              color: option == carrier.mobileMoney ? theme.colorScheme.primaryContainer : null,
+              color: option == carrier.mobileMoney
+                  ? theme.colorScheme.primaryContainer
+                  : null,
               child: ListTile(
-                leading: Icon(option == 'Carte bancaire' ? Icons.credit_card : Icons.phone_android),
+                leading: Icon(
+                  option == 'Carte bancaire'
+                      ? Icons.credit_card
+                      : Icons.phone_android,
+                ),
                 title: Text(option),
-                trailing: option == carrier.mobileMoney ? const Chip(label: Text('Recommandé')) : null,
+                trailing: option == carrier.mobileMoney
+                    ? const Chip(label: Text('Recommandé'))
+                    : null,
               ),
             ),
         ],

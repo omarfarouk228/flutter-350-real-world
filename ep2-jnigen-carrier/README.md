@@ -24,7 +24,7 @@ Two versions of the same app, same UI:
 | | MethodChannel | JNIgen |
 |---|---|---|
 | Kotlin written by hand | 21 lines of code | 0 (only the default `MainActivity` from `flutter create`) |
-| Dart for the call | 5 lines, `async` | 14 lines, synchronous, typed |
+| Dart for the call | 5 lines, `async` | 19 lines (formatted), synchronous, typed |
 | Config | none | `jnigen.yaml`, 9 lines |
 | Generated code | none | `lib/src/android_bindings.dart`, 15,086 lines (do not edit) |
 | Binding generation | — | `dart run jnigen --config jnigen.yaml`: 2 min 05 s the first time |

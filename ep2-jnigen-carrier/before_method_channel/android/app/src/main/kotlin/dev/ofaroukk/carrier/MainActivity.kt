@@ -14,7 +14,8 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channel)
             .setMethodCallHandler { call, result ->
-                // Le nom de méthode est une simple chaîne : une faute de frappe ne se voit qu'à l'exécution
+                // Le nom de méthode est une simple chaîne :
+                // une faute de frappe ne se voit qu'à l'exécution
                 if (call.method == "getSimOperator") {
                     val tm = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
                     // Code MCC-MNC de la SIM, ex. "61501"

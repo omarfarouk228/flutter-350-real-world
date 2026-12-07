@@ -15,7 +15,7 @@ enum Carrier {
 
 /// MCC 615 = Togo ; MNC 01 = Yas (ex-Togocom), 03 = Moov Africa.
 Carrier carrierFromMccMnc(String? mccMnc) => switch (mccMnc) {
-      '61501' => Carrier.yas,
-      '61503' => Carrier.moov,
-      _ => Carrier.unknown,
-    };
+  '61501' => Carrier.yas,
+  '61503' => Carrier.moov,
+  _ => Carrier.unknown,
+};

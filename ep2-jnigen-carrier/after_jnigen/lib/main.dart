@@ -10,9 +10,9 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Carrier · JNIgen',
-        theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
-        // Appel synchrone : l'opérateur est connu tout de suite, sans FutureBuilder
-        home: PaymentScreen(carrier: detectCarrier(), mode: 'JNIgen'),
-      );
+    title: 'Carrier · JNIgen',
+    theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+    // Appel synchrone : l'opérateur est connu tout de suite, sans FutureBuilder
+    home: PaymentScreen(carrier: detectCarrier(), mode: 'JNIgen'),
+  );
 }

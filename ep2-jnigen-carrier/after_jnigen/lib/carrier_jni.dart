@@ -8,9 +8,14 @@ import 'src/android_bindings.dart';
 /// Synchrone, typé, et sans permission requise.
 Carrier detectCarrier() {
   // Contexte de l'application Android, exposé par le package jni_flutter
-  final context = androidApplicationContext.as(Context.type, releaseOriginal: true);
+  final context = androidApplicationContext.as(
+    Context.type,
+    releaseOriginal: true,
+  );
   final serviceName = Context.TELEPHONY_SERVICE;
-  final telephony = context.getSystemService$1(serviceName)!.as(TelephonyManager.type, releaseOriginal: true);
+  final telephony = context
+      .getSystemService$1(serviceName)!
+      .as(TelephonyManager.type, releaseOriginal: true);
 
   // Code MCC-MNC de la SIM, ex. "61501"
   final mccMnc = telephony.simOperator?.toDartString(releaseOriginal: true);
