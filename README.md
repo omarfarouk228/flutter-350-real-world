@@ -20,6 +20,9 @@ Real app: a driving-school app in production (105 Dart files), from Flutter 3.41
 - `dart fix --apply --code=migrate_design_widgets` fixed **65 files in 13 seconds**.
 - Left to do by hand: one ambiguous import, and a third-party package (`phosphor_flutter`) that
   **no longer compiles since Flutter 3.44** because `IconData` is now a `final` class.
+- Android: the release build failed three times. Gradle 9.5, AGP 9.3.1, Kotlin 2.4.20 and Java 17
+  are required, `kotlinOptions` is rejected, and an outdated plugin (`file_picker`) had to be upgraded.
+- Result: 0 warnings, 17/17 tests, release APK builds.
 
 Full details: [`ep1-migration/CHECKLIST.md`](ep1-migration/CHECKLIST.md) and
 [`ep1-migration/migration-log.md`](ep1-migration/migration-log.md).

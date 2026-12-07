@@ -32,11 +32,25 @@ Items marked **(hit)** actually happened during that migration.
 - [ ] `DropdownButtonFormField`: replace `onChanged: null` with `enabled: false`
 - [ ] Replace `ignoringSemantics` on `IgnorePointer` / `AbsorbPointer` (removed)
 
+## Android toolchain
+
+- [ ] **(hit)** Gradle wrapper to 9.5.0 (build fails below 9.3.1): `android/gradle/wrapper/gradle-wrapper.properties`
+- [ ] **(hit)** Android Gradle Plugin to 9.3.1 and Kotlin Gradle Plugin to 2.4.20: `android/settings.gradle.kts`
+- [ ] **(hit)** Java 17 in `compileOptions`, and replace `kotlinOptions { jvmTarget = ... }`
+      with `kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17 } }` (rejected with Kotlin 2.4)
+- [ ] `ndkVersion = flutter.ndkVersion` instead of a hard-coded NDK
+- [ ] minSdk 24 recommended (23 still builds)
+- [ ] **(hit)** Keep the `android.builtInKotlin=false` / `android.newDsl=false` lines the Flutter
+      migrator adds to `gradle.properties`, and plan the Built-in Kotlin migration separately
+- [ ] **(hit)** A plugin fails with "Inconsistent JVM-target compatibility": upgrade **that plugin only**
+      (`flutter pub upgrade <plugin>`). Example: `file_picker` 10.2.1 → 10.3.10
+- [ ] **(hit)** Avoid a global `flutter pub upgrade` in the same branch: it can pull a transitive
+      dependency that breaks another package (here `html` 0.15.7 broke `flutter_html` 3.0.0)
+
 ## Platforms
 
 - [ ] Android: test every deep link and intent in a release build
 - [ ] Android: stop passing `--dart-flags` through Intent extras
-- [ ] Android: check Java 17 and plugin compatibility with Built-in Kotlin
 - [ ] iOS: re-enable Swift Package Manager (CocoaPods trunk goes read-only in December 2026)
 - [ ] Web: search for `dart:html`, `dart:js`, `package:js` imports and test with `--no-deprecated-js-interop`
 - [ ] Desktop multi-window: `RegularWindow` becomes `Window`, `sizedToContent` becomes `shrinkWrap`

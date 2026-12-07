@@ -101,7 +101,114 @@ $ flutter test
 
 ## 5. Android release build
 
-_Pending._
+Everything was green, so: `flutter build apk --release`. It took four attempts.
+
+### 5.1 The Android toolchain moves to version 9 (trap #3)
+
+```console
+$ flutter build apk --release
+Error: Your project's Gradle version (8.13.0) is lower than Flutter's minimum supported version of 9.3.1.
+BUILD FAILED in 4m 23s
+```
+
+The thresholds come from `DependencyVersionChecker.kt` in Flutter 3.50.1 (build fails below "minimum",
+warns below "recommended"):
+
+| | Project | Minimum | Recommended |
+|---|---|---|---|
+| Gradle | 8.13 | 9.3.1 | 9.5.0 |
+| Android Gradle Plugin | 8.9.1 | 9.1.1 | 9.3.1 |
+| Kotlin Gradle Plugin | 2.1.0 | 2.4.10 | 2.4.20 |
+| Java | 11 | 17 | 17 |
+| minSdk | 23 | 23 | 24 |
+
+```diff
+# android/gradle/wrapper/gradle-wrapper.properties
+-distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-all.zip
+
+# android/settings.gradle.kts
+-    id("com.android.application") version "8.9.1" apply false
+-    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
++    id("com.android.application") version "9.3.1" apply false
++    id("org.jetbrains.kotlin.android") version "2.4.20" apply false
+```
+
+The Flutter migrator also added this to `android/gradle.properties` on its own, to keep the old behaviour:
+
+```properties
+android.builtInKotlin=false
+android.newDsl=false
+```
+
+Second attempt, with Kotlin 2.4 the old `kotlinOptions` block is rejected:
+
+```console
+'fun BaseAppModuleExtension.kotlinOptions(...)' is deprecated. Please migrate to the compilerOptions DSL.
+BUILD FAILED in 3m 27s
+```
+
+Fix, following the Flutter 3.50 app template (`android/app/build.gradle.kts`):
+
+```diff
+-    ndkVersion = "27.0.12077973"
++    ndkVersion = flutter.ndkVersion
+
+     compileOptions {
+-        sourceCompatibility = JavaVersion.VERSION_11
+-        targetCompatibility = JavaVersion.VERSION_11
++        sourceCompatibility = JavaVersion.VERSION_17
++        targetCompatibility = JavaVersion.VERSION_17
+     }
+-
+-    kotlinOptions {
+-        jvmTarget = JavaVersion.VERSION_11.toString()
+-    }
+ ...
+-        minSdk = maxOf(flutter.minSdkVersion, 23)
++        minSdk = maxOf(flutter.minSdkVersion, 24)
+ ...
++kotlin {
++    compilerOptions {
++        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
++    }
++}
+```
+
+### 5.2 An outdated plugin (trap #4)
+
+```console
+Execution failed for task ':file_picker:compileReleaseKotlin'.
+> Inconsistent JVM-target compatibility detected for tasks
+  'compileReleaseJavaWithJavac' (11) and 'compileReleaseKotlin' (1.8).
+BUILD FAILED in 6m 11s
+```
+
+`file_picker` 10.2.1 is too old for Gradle 9. Version 10.3.10 fixes it, within the existing `^10.0.0` constraint.
+
+**Lesson learned:** my first reflex was a global `flutter pub upgrade`. It changed 76 dependencies,
+including `html` 0.15.6 → 0.15.7, which removed an internal function that `flutter_html` 3.0.0 imports:
+
+```console
+flutter_html-3.0.0/lib/src/tree/styled_element.dart:31:17: Error: Method not found: 'matches'.
+```
+
+Reverted `pubspec.lock`, then upgraded only the plugin that broke:
+
+```console
+$ flutter pub upgrade file_picker
+> file_picker 10.3.10 (was 10.2.1)
+Changed 1 dependency!
+$ flutter build apk --release
+✓ Built build/app/outputs/flutter-apk/app-release.apk (63.6MB)
+real 159.82
+```
+
+The build log still warns that a future Flutter version will require
+[Built-in Kotlin](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers),
+for the app and for two plugins (`file_picker`, `flutter_tts`). To plan, not to do in the same branch.
+
+Not covered here: iOS (Swift Package Manager) and a run on a physical Android device.
 
 ## Summary
 
@@ -109,7 +216,11 @@ _Pending._
 |---|---|
 | Files fixed automatically by `dart fix` | 65 |
 | `dart fix` duration | 13 s |
-| Files fixed by hand | 1 (`lib/app.dart`, one line removed) |
-| Third-party packages broken | 1 (`phosphor_flutter`) |
+| Lines changed by hand in the app code | 1 (`lib/app.dart`, one import removed) |
+| Third-party packages patched | 1 (`phosphor_flutter`) |
+| Plugins upgraded | 1 (`file_picker` 10.2.1 → 10.3.10) |
+| Android build files updated | 4 (`gradle-wrapper.properties`, `settings.gradle.kts`, `app/build.gradle.kts`, `gradle.properties`) |
 | Remaining warnings | 0 |
 | Tests | 17/17 passing |
+| Release APK | builds (63.6 MB, 2 min 40 s) |
+| App files changed in total (excluding the vendored package) | 73 |
