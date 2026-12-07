@@ -28,9 +28,11 @@ Real app: a driving-school app in production (105 Dart files), from Flutter 3.41
 Full details: [`ep1-migration/CHECKLIST.md`](ep1-migration/CHECKLIST.md) and
 [`ep1-migration/migration-log.md`](ep1-migration/migration-log.md).
 
-## Videos
+## Videos and articles
 
-Links will be added as episodes are published.
+- Episode 1, article: [Migrating a production Flutter app to 3.50](https://blog.ofaroukk.com/flutter-3-50-migration-production-app/)
+
+Video links will be added as episodes are published.
 
 ## License
 
