@@ -236,10 +236,10 @@ $ adb install -r build/app/outputs/flutter-apk/app-release.apk
 Success
 ```
 
-Result: the app starts without a crash or error in logcat, and the onboarding and sign-in screens
-render correctly (images, fonts, dark theme, navigation).
+Result: the app starts without a crash or error in logcat. Onboarding, sign-in and, after signing
+in, the home screen render correctly (images, fonts, dark theme, navigation). The patched
+`phosphor_flutter` icons display as before, in Regular and Fill styles.
 
-Not verified: the screens behind sign-in, which include the patched `phosphor_flutter` icons.
 Not covered here: iOS (Swift Package Manager).
 
 ## Summary
@@ -255,5 +255,5 @@ Not covered here: iOS (Swift Package Manager).
 | Remaining warnings | 0 |
 | Tests | 17/17 passing |
 | Release APK | builds (63.6 MB, 2 min 40 s) |
-| Real device | runs (Motorola edge 5G UW 2021, Android 13), screens before sign-in checked |
+| Real device | runs (Motorola edge 5G UW 2021, Android 13), patched icons displayed |
 | App files changed in total (excluding the vendored package) | 73 |
