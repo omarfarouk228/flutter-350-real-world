@@ -22,7 +22,7 @@ Real app: a driving-school app in production (105 Dart files), from Flutter 3.41
   **no longer compiles since Flutter 3.44** because `IconData` is now a `final` class.
 - Android: the release build failed three times. Gradle 9.5, AGP 9.3.1, Kotlin 2.4.20 and Java 17
   are required, `kotlinOptions` is rejected, and an outdated plugin (`file_picker`) had to be upgraded.
-- Result: 0 warnings, 17/17 tests, release APK builds.
+- Result: 0 warnings, 17/17 tests, and the release build runs on a Motorola edge 5G UW (2021), Android 13.
 
 Full details: [`ep1-migration/CHECKLIST.md`](ep1-migration/CHECKLIST.md) and
 [`ep1-migration/migration-log.md`](ep1-migration/migration-log.md).

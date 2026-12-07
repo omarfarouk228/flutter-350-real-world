@@ -208,7 +208,39 @@ The build log still warns that a future Flutter version will require
 [Built-in Kotlin](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers),
 for the app and for two plugins (`file_picker`, `flutter_tts`). To plan, not to do in the same branch.
 
-Not covered here: iOS (Swift Package Manager) and a run on a physical Android device.
+### 5.3 On a real phone
+
+Device: Motorola edge 5G UW (2021), Android 13, connected over Wi-Fi ADB.
+
+The production app was already installed on it, signed with the release key. This build was
+signed with the debug key (no `key.properties` in the rehearsal copy), and Android refuses to
+update an app with a different signature. Instead of uninstalling the production app (and losing
+its data), the test build got its own identity, in the rehearsal copy only:
+
+```diff
+# android/app/build.gradle.kts
+-        applicationId = "com.example.drivingschool"
++        applicationId = "com.example.drivingschool.mig350"
+# android/app/src/main/AndroidManifest.xml
+-        android:label="Driving School"
++        android:label="Driving School 3.50"
+```
+
+`google-services.json` only declares the production package, so it was moved aside for this build
+(the Gradle script applies the Firebase plugin only when the file exists; push notifications are off).
+
+```console
+$ flutter build apk --release
+✓ Built build/app/outputs/flutter-apk/app-release.apk (63.6MB)   # 58 s, warm cache
+$ adb install -r build/app/outputs/flutter-apk/app-release.apk
+Success
+```
+
+Result: the app starts without a crash or error in logcat, and the onboarding and sign-in screens
+render correctly (images, fonts, dark theme, navigation).
+
+Not verified: the screens behind sign-in, which include the patched `phosphor_flutter` icons.
+Not covered here: iOS (Swift Package Manager).
 
 ## Summary
 
@@ -223,4 +255,5 @@ Not covered here: iOS (Swift Package Manager) and a run on a physical Android de
 | Remaining warnings | 0 |
 | Tests | 17/17 passing |
 | Release APK | builds (63.6 MB, 2 min 40 s) |
+| Real device | runs (Motorola edge 5G UW 2021, Android 13), screens before sign-in checked |
 | App files changed in total (excluding the vendored package) | 73 |

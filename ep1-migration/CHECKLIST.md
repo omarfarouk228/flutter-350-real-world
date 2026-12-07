@@ -58,4 +58,7 @@ Items marked **(hit)** actually happened during that migration.
 ## Finish
 
 - [ ] Run tests, then release builds on real Android and iOS devices
+- [ ] **(hit)** Testing a debug-signed build on a phone that has your production app? Android refuses
+      the update (different signature). Give the test build its own `applicationId` and label
+      instead of uninstalling the production app
 - [ ] Put `deprecated_member_use` back to its previous level if you need to
