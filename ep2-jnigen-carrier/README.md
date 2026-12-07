@@ -17,7 +17,9 @@ Two versions of the same app, same UI:
 ## Tested setup
 
 - Flutter 3.50.1, Dart 3.14, `jni` 1.2.1, `jni_flutter` 1.1.0, `jnigen` 1.1.1 (December 7, 2026).
-- Motorola edge 5G UW (2021), Android 13, Yas SIM: both versions read `61501` and show Mixx by Yas first.
+- Motorola edge 5G UW (2021), Android 13, release builds:
+  - Yas SIM: both versions read `61501` and show Mixx by Yas first.
+  - Moov SIM: both versions read `61503` and show Flooz first.
 
 ## Results
 
