@@ -13,7 +13,7 @@ Everything needed to reproduce the numbers in `results.csv` (and to add your own
 | `/wasm-noheaders/` | `flutter build web --wasm` | no |
 
 The page is a `ListView` of 2,000 cards (image, shadow, rounded corners, a rotating icon) and a continuously animated logo.
-The `?load=N` parameter (1 to 8) adds `(N - 1) × 3` rotating, shadowed chips to each card. **All reference numbers use `load=4`.**
+The `?load=N` parameter (1 to 8, default 4) adds `(N - 1) × 3` rotating, shadowed chips to each card. **All reference numbers use `load=4`.**
 At `load=1`, both builds hit the screen's refresh rate on every phone we tried, so it does not separate them.
 
 Safari and Firefox need an explicit opt-in to run Wasm; `web/flutter_bootstrap.js` sets `wasmAllowList` for `blink`, `webkit` and `gecko`.
@@ -39,6 +39,7 @@ The app measures itself, in the browser, identically in JS and Wasm:
 | `jank_frames` | frames that took more than 33 ms (two 60 Hz frames) |
 | `transferred_mb` | sum of `transferSize` of the navigation and every resource (Resource Timing API) |
 | `cross_origin_isolated` | `window.crossOriginIsolated` |
+| `mode` | the engine that actually ran (`wasm`, or `js` if the browser fell back) |
 
 The scroll starts 1.5 s after the first frame. When it ends, a result card appears, with a **Copy as CSV** button.
 
@@ -66,6 +67,7 @@ python tools/run_android.py <adb-serial> "<device name>" <wifi|4g-yas|4g-moov> 5
 - `navigator.deviceMemory` is rounded by Chrome and absent in Safari and Firefox.
 - `transferSize` is 0 for cached resources; `no-store` avoids that, but a proxy on your network could still interfere.
 - FPS is capped by the screen refresh rate (60, 90, 120 Hz depending on the phone and its power mode).
+- **iPhone: turn Low Power Mode off.** With it on, Safari caps rendering at 30 FPS and every variant looks the same.
 - A single scene: a list of animated cards. Your app may stress different parts of the engine.
 
 ## 7. Add your numbers

@@ -70,9 +70,9 @@ class Metrics {
   static Future<void> copy(String text) =>
       web.window.navigator.clipboard.writeText(text).toDart;
 
-  /// Niveau de charge du benchmark, lu dans l'URL (?load=1 à 8, 1 par défaut).
+  /// Niveau de charge du benchmark, lu dans l'URL (?load=1 à 8, 4 par défaut).
   static int get load =>
-      (int.tryParse(Uri.base.queryParameters['load'] ?? '') ?? 1).clamp(1, 8);
+      (int.tryParse(Uri.base.queryParameters['load'] ?? '') ?? 4).clamp(1, 8);
 
   /// Dossier de la build servie (/js/, /wasm/ ou /wasm-noheaders/).
   static String get variant =>

@@ -256,6 +256,7 @@ class _Result {
     jankFrames,
     transferredMb.toStringAsFixed(2),
     Metrics.crossOriginIsolated ? 'yes' : 'no',
+    isWasm ? 'wasm' : 'js',
   ].join(',');
 }
 
